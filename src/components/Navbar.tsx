@@ -12,7 +12,7 @@ export function Navbar({ active }: { active: string }) {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#171a17' : '#f7f6f2')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--bg').trim())
     try { localStorage.setItem('portfolio-theme', theme) } catch { /* Theme still works when storage is unavailable. */ }
   }, [theme])
 

@@ -139,6 +139,34 @@ test('capture updated desktop and mobile layouts', async ({ page }, testInfo) =>
   }
 })
 
+test('liquid glass highlights follow the pointer without intercepting controls', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+  const header = page.locator('.site-header')
+  await header.hover({ position: { x: 120, y: 30 } })
+  await expect.poll(() => header.evaluate(element => element.style.getPropertyValue('--light-x'))).not.toBe('')
+  expect(await header.evaluate(element => getComputedStyle(element).backdropFilter)).toContain('blur')
+  expect(await header.evaluate(element => getComputedStyle(element, '::after').pointerEvents)).toBe('none')
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  expect(await header.evaluate(element => getComputedStyle(element, '::after').display)).toBe('none')
+  const position = await header.evaluate(element => element.style.getPropertyValue('--light-x'))
+  await header.hover({ position: { x: 200, y: 30 } })
+  expect(await header.evaluate(element => element.style.getPropertyValue('--light-x'))).toBe(position)
+})
+
+test('liquid glass supports reduced transparency', async ({ page }) => {
+  const session = await page.context().newCDPSession(page)
+  await session.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] })
+  await page.goto('/')
+  for (const theme of ['light', 'dark']) {
+    if (theme === 'dark') await page.getByRole('button', { name: 'Switch to dark mode' }).click()
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--glass').trim())).toBe(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--card').trim()))
+    expect(await page.locator('body').evaluate(element => getComputedStyle(element, '::before').display)).toBe('none')
+  }
+})
+
 test('mobile navigation, active section, keyboard and skip link', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await page.goto('/')
