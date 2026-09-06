@@ -37,6 +37,7 @@ The browser suite builds and serves the production app. It checks responsive lay
 - `src/hooks/usePageEffects.ts`: active section tracking and scroll reveals.
 - `src/styles.css`: design tokens, custom artwork, components, responsive rules, and motion preferences.
 - `src/liquid-glass.css`: translucent materials, pearlescent lighting, reflective edges, and reduced-transparency fallbacks.
+- `src/dark-projects.css`: native dark palettes for project illustrations, without dimming or inverting the artwork.
 - `tests/portfolio.spec.ts`: browser regression tests.
 
 The portfolio is personalized for Charan. GitHub repositories, education, and contact links come from the public `charan-435` profile. The timeline describes project work, not invented employment. Review skill copy before publishing as a personal resume.

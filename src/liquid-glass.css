@@ -22,23 +22,21 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #111c1a;
-  --surface: #233630;
-  --card: #1d302a;
-  --text: #eef6ee;
-  --muted: #becfc4;
-  --line: #c0e1ca30;
-  --accent: #ffb091;
-  --glass: #18332b80;
-  --glass-edge: #dbffec59;
-  --glass-glint: #d0ffe970;
-  --glass-sheen: #d6ffe912;
-  --glass-shadow: 0 16px 48px #00000030, 0 2px 6px #00000018,
-    inset 0 1px 0 #e0fff066, inset 1px 0 0 #e0fff024,
-    inset 0 -1px 0 #b6e4c924, inset 0 0 18px #c7ffe909;
-  --ambient-sage: #45775c52;
-  --ambient-peach: #a7694530;
-  --ambient-blue: #38788840;
+  --bg: #111315;
+  --surface: #1b1e21;
+  --card: #1e2124;
+  --text: #f0ede8;
+  --muted: #a7aaa9;
+  --line: #ffffff18;
+  --accent: #e5aa87;
+  --glass: #1b1e21b8;
+  --glass-edge: #ffffff14;
+  --glass-glint: #ffffff30;
+  --glass-sheen: #ffffff07;
+  --glass-shadow: 0 14px 36px #0000001f, inset 0 1px 0 #ffffff08;
+  --ambient-sage: #7f8b880a;
+  --ambient-peach: #b0765010;
+  --ambient-blue: #7d8d9c08;
 }
 
 body { background: var(--bg); isolation: isolate; }
@@ -162,6 +160,79 @@ body::before {
 .sculpture-shadow { background: #385e4529; }
 .orbital { border-color: color-mix(in srgb, var(--muted) 24%, transparent); }
 
+/* Dark glass uses restrained edge lighting, not a tinted light-mode surface. */
+:root[data-theme='dark'] :is(.site-header, .hero-highlights, .floating-tag, .skill-card,
+  .project-toolbar, .project-card, .contact-section > .container, .demo-dialog) {
+  -webkit-backdrop-filter: blur(24px) saturate(105%);
+  backdrop-filter: blur(24px) saturate(105%);
+}
+:root[data-theme='dark'] .site-header { background-color: #151719de; box-shadow: 0 8px 32px #00000026, inset 0 1px 0 #ffffff08; }
+:root[data-theme='dark'] .nav-links a { color: #b6b7b5; }
+:root[data-theme='dark'] .nav-links a:is(:hover, [aria-current]) { color: var(--text); }
+:root[data-theme='dark'] .nav-cta { background: #ffffff08; box-shadow: inset 0 1px 0 #ffffff0a; border-color: #ffffff20; }
+:root[data-theme='dark'] :is(.theme-toggle, .mobile-toggle) { background: transparent; border-color: transparent; box-shadow: none; }
+:root[data-theme='dark'] .theme-toggle:hover { background: #ffffff0c; }
+:root[data-theme='dark'] .button-primary {
+  background: linear-gradient(155deg, #f0c0a1, #dca17c);
+  color: #211b17;
+  border-color: #f0c0a1;
+  box-shadow: inset 0 1px 0 #ffffff40, 0 4px 18px #d49b7514;
+}
+:root[data-theme='dark'] .button-primary:hover { box-shadow: inset 0 1px 0 #ffffff60, 0 8px 24px #d49b7526; }
+:root[data-theme='dark'] .hero-secondary { color: #d3d0cb; }
+:root[data-theme='dark'] .hero-intro { color: #b8bbb7; }
+:root[data-theme='dark'] .status-dot { background: #9eb9a2; box-shadow: 0 0 0 4px #9eb9a20d; }
+:root[data-theme='dark'] .hero-highlights { background-color: #17191bb8; }
+:root[data-theme='dark'] .highlight-value { font-size: 22px; }
+:root[data-theme='dark'] .stack-strip { background: #ffffff02; }
+:root[data-theme='dark'] .stack-names { color: #b8bbb8; }
+:root[data-theme='dark'] .skills-section { background: linear-gradient(180deg, transparent, #ffffff02, transparent); }
+:root[data-theme='dark'] .skill-card-top .icon { padding: 10px; width: 44px; height: 44px; border: 1px solid #e5aa871a; background: #e5aa8708; border-radius: 14px; }
+:root[data-theme='dark'] .skill-card { background-color: #191c1fc9; }
+:root[data-theme='dark'] .project-card { background-color: #1b1e21d9; }
+:root[data-theme='dark'] :is(.skill-card, .project-card):is(:hover, :focus-within) { border-color: #e5aa873b; box-shadow: 0 20px 40px #00000033, inset 0 1px 0 #ffffff0d; }
+:root[data-theme='dark'] .project-info { padding-top: 28px; }
+:root[data-theme='dark'] .project-kicker { color: #b7aca1; letter-spacing: 1.3px; }
+:root[data-theme='dark'] .project-info h3 { font-weight: 500; }
+:root[data-theme='dark'] .project-number { color: #aaa098; border: 1px solid var(--line); border-radius: 50%; width: 30px; height: 30px; display: grid; place-items: center; flex-shrink: 0; }
+:root[data-theme='dark'] .project-links > :last-child { color: var(--accent); }
+:root[data-theme='dark'] .project-links .icon { transition: transform .2s; }
+:root[data-theme='dark'] .project-links a:hover .icon, :root[data-theme='dark'] .project-links button:hover .icon { transform: translate(2px, -2px); }
+:root[data-theme='dark'] .badges li { background: #ffffff04; color: #bfc1bd; border-color: #ffffff0f; }
+:root[data-theme='dark'] .project-toolbar { background-color: #16181ac9; }
+:root[data-theme='dark'] .project-filters button[aria-pressed='true'] { background: #e5aa871a; color: #f0c3a7; border-color: #e5aa8740; box-shadow: inset 0 1px 0 #e5aa8710; }
+:root[data-theme='dark'] .project-search { background: #0d0f1159; border-color: #ffffff14; box-shadow: inset 0 1px 3px #00000020; }
+:root[data-theme='dark'] .about-monogram { background: radial-gradient(ellipse at 30% 0, #e5aa8710, transparent 65%), #191b1d; border-radius: 28px; }
+:root[data-theme='dark'] .monogram-note { bottom: 22px; }
+:root[data-theme='dark'] .timeline-dot { border-color: var(--bg); }
+:root[data-theme='dark'] .contact-section > .container { background: radial-gradient(ellipse at 100% 0, #e5aa870d, transparent 55%), var(--glass); }
+:root[data-theme='dark'] .contact-arrow { background: #e5aa870a; border-color: #e5aa8733; color: var(--accent); box-shadow: inset 0 1px 0 #ffffff08; }
+:root[data-theme='dark'] .contact-arrow:hover { background: var(--accent); color: var(--bg); }
+:root[data-theme='dark'] .demo-dialog { background-color: #1e2124f5; box-shadow: 0 32px 100px #00000080, inset 0 1px 0 #ffffff0d; }
+:root[data-theme='dark'] .demo-dialog::backdrop { background: #08090b99; }
+:root[data-theme='dark'] .demo-sample { background: #ffffff04; }
+:root[data-theme='dark'] .demo-body select { background: #16181b; border-color: #ffffff24; border-radius: 10px; }
+:root[data-theme='dark'] .art-glass-disc {
+  background: radial-gradient(ellipse at 30% 12%, #dce5ec09, transparent 55%), linear-gradient(155deg, #c8d3da04, #11131508 65%, #e5aa8705);
+  border-color: #ffffff09;
+  box-shadow: inset 0 1px 0 #ffffff12, inset 0 -1px 0 #ffffff04;
+}
+:root[data-theme='dark'] .art-grid { opacity: .55; }
+:root[data-theme='dark'] .orbital { border-color: #ffffff14; }
+:root[data-theme='dark'] .sculpture-ring {
+  background: conic-gradient(from 25deg, #b7bfc699, #333c4666 15%, #ffffff14 28%, #d0d6dcc9 43%, #333d4980 53%, #e5aa8799 68%, #e4e7e9cc 80%, #5c67717a);
+  border-color: #ffffff52;
+  box-shadow: inset 5px 7px 12px #dbe4ed59, inset -6px -8px 16px #00000066;
+}
+:root[data-theme='dark'] .ring-front { background: conic-gradient(from 120deg, #dce2e8c9, #333e4b66, #4c596966 30%, #c2c9d2cc 43%, #57616d66 58%, #c5947699 72%, #e4e9efc9 90%, #535d687a); }
+:root[data-theme='dark'] .ring-back { filter: drop-shadow(8px 14px 14px #00000040); }
+:root[data-theme='dark'] .sculpture-ring::after { border-color: #ffffff4d; box-shadow: 0 0 10px #e6e9ef40, inset 0 0 12px #00000040; }
+:root[data-theme='dark'] .sculpture-center { background: linear-gradient(150deg, #c2c9d2b3, #4d586a66 30%, #c291737a 55%, #d3d9e1b3); border-color: #ffffff59; box-shadow: inset 0 3px 8px #dce3eb52, inset 0 -3px 7px #00000066; }
+:root[data-theme='dark'] .sculpture-shadow { background: #00000066; }
+:root[data-theme='dark'] .floating-tag { background-color: #202327dc; border-color: #ffffff1f; box-shadow: 0 14px 32px #00000040, inset 0 1px 0 #ffffff0f; }
+:root[data-theme='dark'] .tag-symbol { border-color: #ffffff18; background: #ffffff05; }
+:root[data-theme='dark'] .art-interaction-hint { color: #a0a39f; }
+
 @media (prefers-reduced-motion: no-preference) {
   body::before { animation: liquid-settle 4.5s ease-out both; }
   @keyframes liquid-settle { from { opacity: .3; } to { opacity: 1; } }
@@ -179,10 +250,12 @@ body::before {
 }
 @media (prefers-reduced-transparency: reduce) {
   :root, :root[data-theme='dark'] { --glass: var(--card); --glass-sheen: transparent; }
+  :root[data-theme='dark'] :is(.site-header, .hero-highlights, .floating-tag, .skill-card, .project-toolbar, .project-card, .contact-section > .container, .demo-dialog) { background-color: var(--card); }
   body::before { display: none; }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root, :root[data-theme='dark'] { --glass: var(--card); }
+  :root[data-theme='dark'] :is(.site-header, .hero-highlights, .floating-tag, .skill-card, .project-toolbar, .project-card, .contact-section > .container, .demo-dialog) { background-color: var(--card); }
 }
 @supports not (mask-composite: exclude) {
   :is(.site-header, .hero-highlights, .floating-tag, .skill-card, .project-toolbar,

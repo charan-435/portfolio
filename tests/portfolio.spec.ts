@@ -35,6 +35,33 @@ test('theme persists and dark mode meets accessibility checks', async ({ page })
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
 })
 
+for (const width of [375, 768, 1440]) {
+  test(`dark theme surfaces and dialogs at ${width}px`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 950 })
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await page.goto('/')
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+    await page.evaluate(() => document.fonts.ready)
+    await page.screenshot({ path: testInfo.outputPath(`dark-hero-${width}.png`) })
+    for (const section of ['about', 'skills', 'projects', 'experience', 'contact']) {
+      await page.locator(`#${section}`).scrollIntoViewIfNeeded()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    }
+    expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([])
+    await page.locator('#projects').scrollIntoViewIfNeeded()
+    await page.screenshot({ path: testInfo.outputPath(`dark-projects-${width}.png`) })
+    expect(await page.locator('.visual-automl').evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgb(17, 19, 21)')
+    expect(await page.locator('.visual-moaoa svg > rect').first().evaluate(element => getComputedStyle(element).fill)).toBe('rgb(17, 19, 21)')
+    await page.getByRole('button', { name: 'Live Demo for GradeOps, interactive preview' }).click()
+    await expect(page.getByRole('dialog')).toBeVisible()
+    expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([])
+    await page.keyboard.press('Escape')
+    await page.getByRole('button', { name: 'Switch to light mode' }).click()
+    expect(await page.locator('.visual-automl').evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgb(230, 234, 218)')
+    expect(await page.locator('.visual-moaoa svg > rect').first().evaluate(element => getComputedStyle(element).fill)).toBe('rgb(226, 233, 228)')
+  })
+}
+
 test('project filters and all local previews work', async ({ page }) => {
   await page.goto('/')
   const projects = page.locator('#projects')

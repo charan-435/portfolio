@@ -4,6 +4,7 @@ import '@fontsource-variable/manrope'
 import '@fontsource-variable/dm-sans'
 import './styles.css'
 import './liquid-glass.css'
+import './dark-projects.css'
 import App from './App'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

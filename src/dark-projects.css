@@ -1,0 +1,130 @@
+/* Color-only overrides keep the light artwork and responsive geometry intact. */
+:root[data-theme='dark'] .project-visual {
+  --cover-base: #111315;
+  --cover-raised: #1b1e21;
+  --cover-border: #ffffff18;
+  --cover-text: #f0ede8;
+  --cover-muted: #a7aaa9;
+  --cover-accent: #e5aa87;
+  --cover-accent-soft: #302721;
+  background: var(--cover-base);
+  color: var(--cover-text);
+}
+
+:root[data-theme='dark'] :is(.visual-automl, .visual-moaoa) {
+  --cover-accent: #a3b69a;
+  --cover-accent-soft: #262f27;
+}
+
+:root[data-theme='dark'] .visual-gradeops {
+  --cover-accent: #b4a4c7;
+  --cover-accent-soft: #2c2734;
+}
+
+:root[data-theme='dark'] .visual-phishguard {
+  --cover-accent: #8fbab2;
+  --cover-accent-soft: #22322f;
+}
+
+:root[data-theme='dark'] .visual-cinematic {
+  --cover-accent: #c9a17c;
+  --cover-accent-soft: #3a3028;
+}
+
+:root[data-theme='dark'] .visual-amazon {
+  --cover-product-sage: #a3b69a;
+  --cover-product-teal: #8fbab2;
+  --cover-box-top: #725744;
+  --cover-box-side: #493a30;
+  --cover-box-front: #5d493b;
+}
+
+:root[data-theme='dark'] .project-visual :is(.mini-window, .shield-preview, .cinema-preview) {
+  background: var(--cover-raised);
+  color: var(--cover-text);
+  border-color: var(--cover-border);
+  box-shadow: 0 12px 30px #00000030, inset 0 0 0 1px var(--cover-border);
+}
+
+:root[data-theme='dark'] .project-visual :is(.window-bar, .mini-sidebar, .mini-stats > div, .shield-top, .cinema-foot) {
+  border-color: var(--cover-border);
+}
+
+:root[data-theme='dark'] .project-visual :is(.window-bar, .mini-sidebar, .mini-muted, .mini-stats > div > span, .chart-title > span, .bar-chart span, .workflow small, .grade-result div > span, .shield-body p, .shield-signals, .cinema-top > span:last-child, .cinema-foot, .visual-caption) {
+  color: var(--cover-muted);
+}
+
+:root[data-theme='dark'] .project-visual :is(.mini-logo, .grade-heading, .shield-top) {
+  color: var(--cover-text);
+}
+
+:root[data-theme='dark'] .project-visual :is(.mini-logo span, .workflow .icon, .cinema-kicker) {
+  color: var(--cover-accent);
+}
+
+:root[data-theme='dark'] .project-visual :is(.mini-pill, .mini-sidebar .selected, .result-check, .shield-shape) {
+  background: var(--cover-accent-soft);
+  color: var(--cover-accent);
+  border-color: var(--cover-border);
+}
+
+:root[data-theme='dark'] .window-bar i {
+  background: var(--cover-muted);
+}
+
+:root[data-theme='dark'] .mini-stats > div {
+  background: var(--cover-base);
+}
+
+:root[data-theme='dark'] .bar-chart {
+  border-color: var(--cover-border);
+  background: repeating-linear-gradient(to top, var(--cover-border) 0px, var(--cover-border) 1px, transparent 1px, transparent 22px);
+}
+
+:root[data-theme='dark'] .bar-chart > div {
+  background: #596e52;
+}
+
+:root[data-theme='dark'] .bar-chart > div:last-child {
+  background: var(--cover-accent);
+}
+
+:root[data-theme='dark'] .grade-mark {
+  background: var(--cover-accent);
+  color: var(--cover-base);
+}
+
+:root[data-theme='dark'] :is(.workflow > div, .grade-result) {
+  background: var(--cover-raised);
+  border-color: var(--cover-border);
+  color: var(--cover-text);
+}
+
+:root[data-theme='dark'] .workflow-line {
+  border-color: var(--cover-accent);
+}
+
+:root[data-theme='dark'] .workflow .workflow-ai {
+  background: var(--cover-accent-soft);
+  border-color: var(--cover-accent);
+  box-shadow: 0 7px 14px #00000022;
+}
+
+:root[data-theme='dark'] .scan-input {
+  background: var(--cover-base);
+  border-color: var(--cover-border);
+  color: var(--cover-muted);
+}
+
+:root[data-theme='dark'] .scan-input > span:last-child {
+  background: var(--cover-accent);
+  color: var(--cover-base);
+}
+
+:root[data-theme='dark'] .shield-signals i {
+  background: var(--cover-accent);
+}
+
+:root[data-theme='dark'] .cinema-chart i {
+  background: linear-gradient(var(--cover-accent), var(--cover-accent-soft));
+}
