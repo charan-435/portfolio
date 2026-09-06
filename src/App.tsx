@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react'
 import { Navbar } from './components/Navbar'
 import { HeroArt } from './components/HeroArt'
 import { Icon } from './components/Icon'
@@ -29,5 +30,6 @@ export default function App() {
       <Contact />
     </main>
     <footer className="site-footer"><div className="container footer-inner"><a href="#home" className="wordmark" aria-label={`${profile.name}, back to home`}>{profile.name.toLowerCase()}<span>.</span></a><p>&copy; {new Date().getFullYear()} {profile.name}. Crafted with care &amp; a little caffeine.</p><a href="#home" className="text-link">Back to top <Icon name="arrow" className="rotate-up" /></a></div></footer>
+    <Analytics />
   </>
 }
