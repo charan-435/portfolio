@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta name="description" content="Charan's developer portfolio. Thoughtful full-stack experiences, practical AI systems, and a selection of open-source work from charan-435." />
+    <meta property="og:title" content="Charan | Full-Stack Developer & AI Engineer" />
+    <meta property="og:description" content="Thoughtful interfaces. Intelligent systems. Explore selected projects, my process, and what I'm building next." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Charan | Full-Stack Developer & AI Engineer</title>
+    <script>
+      try {
+        const saved = localStorage.getItem('portfolio-theme');
+        const dark = saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This portfolio needs JavaScript for its interactive experience. Explore the projects at https://github.com/charan-435 or email charanm435@gmail.com.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
