@@ -4,7 +4,7 @@ import { Icon } from './components/Icon'
 import { Projects } from './components/Projects'
 import { Contact } from './components/Contact'
 import { usePageEffects } from './hooks/usePageEffects'
-import { profile, skills, timeline } from './data/portfolio'
+import { profile, projects, skills, timeline } from './data/portfolio'
 
 export default function App() {
   const active = usePageEffects()
@@ -14,6 +14,11 @@ export default function App() {
     <main id="main-content" tabIndex={-1}>
       <section id="home" className="hero container" aria-labelledby="hero-title">
         <div className="hero-main"><div className="hero-copy"><span className="hero-intro"><span className="status-dot" /> DEVELOPER BY CRAFT. CURIOUS BY DEFAULT.</span><h1 id="hero-title">Hi, I'm {profile.name}<span className="accent">.</span><br />I build what<br /><span className="serif-emphasis">comes next.</span></h1><p className="hero-role">Full-Stack Developer &amp; AI Engineer</p><p className="hero-description">Turning complex problems into simple, thoughtful experiences. A little engineering. A little imagination. A lot of care.</p><div className="hero-actions"><a href="#projects" className="button button-primary">View My Work <Icon name="diagonal" /></a><a href="#contact" className="hero-secondary">Let's connect <Icon name="arrow" /></a></div><div className="hero-footnote"><span className="small-asterisk">✳</span> At the intersection of good design &amp; useful technology.</div></div><HeroArt /></div>
+        <div className="hero-highlights">
+          <a href="#projects"><span className="highlight-value">{String(projects.length).padStart(2, '0')}<span> / WORKS</span></span><span>Ideas, out in the world <Icon name="diagonal" /></span></a>
+          <a href="#skills"><span className="highlight-value">Code <span>&amp;</span> intelligence</span><span>Two disciplines. One curious mind. <Icon name="diagonal" /></span></a>
+          <a href="#about"><span className="highlight-value">IIT Guwahati</span><span>Where curiosity finds its foundation <Icon name="diagonal" /></span></a>
+        </div>
         <div className="hero-bottom"><span>THOUGHTFUL INTERFACES. INTELLIGENT SYSTEMS.</span><a href="#about">SCROLL TO EXPLORE <Icon name="down" /></a><span className="hero-edition">PORTFOLIO / 2026</span></div>
       </section>
       <div className="stack-strip" aria-label="Core technologies"><div className="container"><span className="stack-caption">THE TOOLS BEHIND THE IDEAS</span><div className="stack-names"><span><span className="react-mark">⚛</span> React</span><span><b className="ts-mark">TS</b> TypeScript</span><span><Icon name="code" /> Python</span><span><Icon name="spark" /> PyTorch</span><span><span className="db-mark">▤</span> PostgreSQL</span></div></div></div>

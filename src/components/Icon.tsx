@@ -1,6 +1,7 @@
-type IconName = 'arrow' | 'diagonal' | 'github' | 'sun' | 'moon' | 'menu' | 'close' | 'mail' | 'check' | 'copy' | 'code' | 'spark' | 'down'
+type IconName = 'arrow' | 'diagonal' | 'github' | 'sun' | 'moon' | 'menu' | 'close' | 'mail' | 'check' | 'copy' | 'code' | 'spark' | 'down' | 'search'
 
 const paths: Record<IconName, string> = {
+  search: 'M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
   arrow: 'M4 12h16m-6-6 6 6-6 6',
   diagonal: 'M6 18 18 6M6 6h12v12',
   github: 'M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.9c0-1.1-.4-1.8-.8-2.2 2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.1 5.5 2.4 5.5 2.4a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9c0 4.8 3 5.9 5.8 6.2-.4.4-.8 1.2-.8 2.2v3.9',

@@ -10,7 +10,7 @@ for (const width of [320, 375, 768, 1024, 1440, 2560]) {
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 })).toContainText("Hi, I'm Charan")
     await expect(page).toHaveTitle('Charan | Full-Stack Developer & AI Engineer')
-    await expect(page.getByRole('article')).toHaveCount(7)
+    await expect(page.getByRole('article')).toHaveCount(10)
     const overflow = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('body *')].filter(element => element.getBoundingClientRect().right > innerWidth + 1 && element.tagName !== 'path').map(element => ({ tag: element.tagName, class: element.getAttribute('class'), right: element.getBoundingClientRect().right })))
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), JSON.stringify(overflow)).toBe(true)
     for (const section of ['about', 'skills', 'projects', 'experience', 'contact']) {
@@ -42,9 +42,9 @@ test('project filters and all local previews work', async ({ page }) => {
   await expect(projects.getByRole('article')).toHaveCount(1)
   await expect(projects.getByRole('heading', { name: 'Cinematic Lens' })).toBeVisible()
   await projects.getByRole('button', { name: 'AI & Machine Learning', exact: true }).click()
-  await expect(projects.getByRole('article')).toHaveCount(3)
-  await projects.getByRole('button', { name: 'All work' }).click()
   await expect(projects.getByRole('article')).toHaveCount(4)
+  await projects.getByRole('button', { name: 'All work' }).click()
+  await expect(projects.getByRole('article')).toHaveCount(7)
 
   const gradeButton = page.getByRole('button', { name: 'Live Demo for GradeOps, interactive preview' })
   await gradeButton.click()
@@ -71,6 +71,72 @@ test('project filters and all local previews work', async ({ page }) => {
   await expect(dialog.getByText('Interstellar')).toHaveCount(0)
   await page.getByRole('button', { name: 'Close preview' }).click()
   await expect(dialog).toHaveCount(0)
+})
+
+test('project search combines with categories and recovers from empty results', async ({ page }) => {
+  await page.goto('/')
+  const section = page.locator('#projects')
+  const search = page.getByRole('searchbox', { name: 'Search projects' })
+  await search.fill('  pytorch  ')
+  await expect(section.getByRole('article')).toHaveCount(1)
+  await expect(section.getByRole('heading', { name: 'Brain Tumour Classification' })).toBeVisible()
+  await section.getByRole('button', { name: 'Experiments', exact: true }).click()
+  await expect(section.getByRole('article')).toHaveCount(0)
+  await expect(section.getByRole('status')).toHaveText('00 OF 07 PROJECTS')
+  await section.getByRole('button', { name: 'Reset filters' }).click()
+  await expect(search).toHaveValue('')
+  await expect(section.getByRole('article')).toHaveCount(7)
+  await section.getByRole('button', { name: 'Experiments', exact: true }).click()
+  await expect(section.getByRole('article')).toHaveCount(2)
+  await search.fill('javascript')
+  await expect(section.getByRole('article')).toHaveCount(1)
+  await expect(section.getByRole('heading', { name: 'Amazon Clone' })).toBeVisible()
+})
+
+for (const title of ['Brain Tumour Classification', 'Space Shooter', 'Amazon Clone']) {
+  test(`${title} details are accessible and restore focus on mobile`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 })
+    await page.goto('/')
+    const trigger = page.getByRole('button', { name: `Project details for ${title}`, exact: true })
+    await trigger.click()
+    const dialog = page.getByRole('dialog', { name: title })
+    await expect(dialog).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Close project details' })).toBeFocused()
+    await expect(dialog.locator('.project-details-list li')).toHaveCount(4)
+    expect(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true)
+    const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
+    expect(result.violations).toEqual([])
+    await page.keyboard.press('Shift+Tab')
+    await expect(dialog.getByRole('link', { name: /Explore the full source/ })).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(dialog).toHaveCount(0)
+    await expect(trigger).toBeFocused()
+  })
+}
+
+test('hero responds to pointer movement and respects reduced motion', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+  const art = page.locator('.hero-art')
+  await art.hover({ position: { x: 80, y: 80 } })
+  expect(await art.evaluate(element => (element as HTMLElement).style.getPropertyValue('--art-x'))).not.toBe('')
+  await page.mouse.move(0, 0)
+  expect(await art.evaluate(element => (element as HTMLElement).style.getPropertyValue('--art-x'))).toBe('0deg')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await art.hover({ position: { x: 80, y: 80 } })
+  expect(await page.locator('.art-scene').evaluate(element => getComputedStyle(element).transform)).toBe('none')
+})
+
+test('capture updated desktop and mobile layouts', async ({ page }, testInfo) => {
+  for (const width of [1440, 375]) {
+    await page.setViewportSize({ width, height: 1000 })
+    await page.goto('/')
+    await page.evaluate(() => document.fonts.ready)
+    await page.screenshot({ path: testInfo.outputPath(`hero-${width}.png`) })
+    await page.locator('#projects').scrollIntoViewIfNeeded()
+    await page.screenshot({ path: testInfo.outputPath(`projects-${width}.png`) })
+  }
 })
 
 test('mobile navigation, active section, keyboard and skip link', async ({ page }) => {

@@ -1,6 +1,6 @@
 # Charan / Developer Portfolio
 
-A responsive, editorial-style personal portfolio built with React, TypeScript, Tailwind CSS 4, and Vite. Fonts are self-hosted; the production site makes no third-party asset requests.
+A responsive, editorial-style personal portfolio with frosted-glass surfaces, a pointer-responsive hero, and seven searchable projects. Built with React, TypeScript, Tailwind CSS 4, and Vite. Fonts are self-hosted; the production site makes no third-party asset requests.
 
 ## Development
 
@@ -27,7 +27,7 @@ npx playwright install chromium
 npm test
 ```
 
-The browser suite builds and serves the production app. It checks responsive layouts, navigation, theme persistence, project filtering, preview interactions, keyboard focus, reduced motion, console errors, and axe accessibility rules.
+The browser suite builds and serves the production app. It checks responsive layouts, navigation, theme persistence, combined search/category filtering, preview and project-detail interactions, keyboard focus, pointer effects, reduced motion, console errors, and axe accessibility rules.
 
 ## Content & Structure
 
@@ -40,7 +40,9 @@ The browser suite builds and serves the production app. It checks responsive lay
 
 The portfolio is personalized for Charan. GitHub repositories, education, and contact links come from the public `charan-435` profile. The timeline describes project work, not invented employment. Review skill copy before publishing as a personal resume.
 
-AutoML links to the hosted demo listed in the repository. The other three Live Demo buttons open explicitly labeled local, interactive previews with sample data; they do not pretend to connect to deployed backends. Replace these with real deployment URLs using the optional `demo` field when available. AutoML and GradeOps are labeled as collaborative/forked repositories, without claiming sole authorship.
+AutoML links to the hosted demo listed in the repository. GradeOps, PhishGuard, and Cinematic Lens offer explicitly labeled local, interactive previews with sample data; they do not connect to deployed backends. Brain Tumour Classification, Space Shooter, and Amazon Clone have project-detail dialogs with repository-backed descriptions, not simulated live demos. Add real deployment URLs using the optional `demo` field when available. AutoML and GradeOps are labeled as collaborative/forked repositories, without claiming sole authorship.
+
+The project count is derived from the data, and search matches titles, descriptions, and technologies within the selected category. New projects need a matching cover in `ProjectVisual.tsx`; use `details` for their explanation, and only set `preview: true` when implementing a corresponding local interaction in `ProjectDemo.tsx`. Glass surfaces include an opaque fallback for browsers without backdrop-filter support. Hero tilt is disabled for touch and reduced-motion preferences.
 
 Project illustrations are custom interface concepts, not screenshots or performance claims. Contact uses the verified public email and LinkedIn URLs; email opens the visitor's mail application, and the copy button uses the Clipboard API with a clear failure message.
 
