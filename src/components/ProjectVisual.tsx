@@ -3,6 +3,14 @@ import { Icon } from './Icon'
 
 export function ProjectVisual({ id }: { id: ProjectId }) {
   return <div className={`project-visual visual-${id}`} aria-hidden="true">
+    {(id === 'meeting' || id === 'airquality') && <svg className="project-cover-art" viewBox="0 0 520 290" width="100%" height="100%" focusable="false">
+      <rect width="520" height="290" fill={id === 'meeting' ? '#242d3c' : '#193d3b'} />
+      <text x="30" y="36" fill="#c5dacb" fontSize="10" fontFamily="monospace" letterSpacing="2">{id === 'meeting' ? 'TEAM PARADISE / SPEECH + LLM' : 'WAVECATBOOST / TIME SERIES'}</text>
+      <text x="30" y="88" fill="#f1f3e9" fontSize="31" fontFamily="Georgia, serif">{id === 'meeting' ? 'Conversations, clarified.' : 'Finding the signal.'}</text>
+      <text x="30" y="115" fill="#c5dacb" fontSize="11" fontFamily="monospace">{id === 'meeting' ? 'Audio → Transcript → Decisions → Actions' : 'Decompose. Forecast. Recombine.'}</text>
+      {id === 'meeting' ? <g stroke="#c9b8e9" strokeWidth="5" strokeLinecap="round">{Array.from({ length: 42 }, (_, i) => { const h = 8 + Math.abs(Math.sin(i * .73) * Math.cos(i * .19)) * 60; return <path key={i} d={`M${34 + i * 11} ${192 - h / 2}v${h}`} /> })}</g> : <g fill="none"><path d="M30 150H490M30 190H490M30 230H490" stroke="#426561" /><path d="M30 210L55 193L80 202L105 170L130 179L155 155L180 185L205 175L230 200L255 185L280 160L305 172L330 149L355 160" stroke="#c9dfac" strokeWidth="3" /><path d="M355 160L380 150L405 169L430 154L455 162L490 144" stroke="#e3bc80" strokeWidth="3" strokeDasharray="6 5" /></g>}
+      <text x="30" y="260" fill="#c5dacb" fontSize="9" fontFamily="monospace">{id === 'meeting' ? 'DEEPGRAM / GROQ / STREAMLIT' : 'R / CATBOOST / WAVELETS'}</text>
+    </svg>}
     {id === 'automl' && <div className="mini-window ml-window">
       <div className="window-bar"><span className="mini-logo">a<span>m</span></span><span>AutoML / Workspace</span><i /><i /><i /></div>
       <div className="ml-layout"><div className="mini-sidebar"><span className="selected">Overview</span><span>Datasets</span><span>Experiments</span><span>Predictions</span><span className="sidebar-bottom">your next breakthrough.</span></div>

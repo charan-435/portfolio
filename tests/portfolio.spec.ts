@@ -9,8 +9,8 @@ for (const width of [320, 375, 768, 1024, 1440, 2560]) {
     page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 })).toContainText("Hi, I'm Charan")
-    await expect(page).toHaveTitle('Charan | Full-Stack Developer & AI Engineer')
-    await expect(page.getByRole('article')).toHaveCount(10)
+    await expect(page).toHaveTitle('Charan | AI / ML Internship Portfolio')
+    await expect(page.getByRole('article')).toHaveCount(12)
     const overflow = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('body *')].filter(element => element.getBoundingClientRect().right > innerWidth + 1 && element.tagName !== 'path').map(element => ({ tag: element.tagName, class: element.getAttribute('class'), right: element.getBoundingClientRect().right })))
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), JSON.stringify(overflow)).toBe(true)
     for (const section of ['about', 'skills', 'projects', 'experience', 'contact']) {
@@ -69,9 +69,9 @@ test('project filters and all local previews work', async ({ page }) => {
   await expect(projects.getByRole('article')).toHaveCount(1)
   await expect(projects.getByRole('heading', { name: 'Cinematic Lens' })).toBeVisible()
   await projects.getByRole('button', { name: 'AI & Machine Learning', exact: true }).click()
-  await expect(projects.getByRole('article')).toHaveCount(4)
+  await expect(projects.getByRole('article')).toHaveCount(6)
   await projects.getByRole('button', { name: 'All work' }).click()
-  await expect(projects.getByRole('article')).toHaveCount(7)
+  await expect(projects.getByRole('article')).toHaveCount(9)
 
   const gradeButton = page.getByRole('button', { name: 'Live Demo for GradeOps, interactive preview' })
   await gradeButton.click()
@@ -109,10 +109,10 @@ test('project search combines with categories and recovers from empty results', 
   await expect(section.getByRole('heading', { name: 'Brain Tumour Classification' })).toBeVisible()
   await section.getByRole('button', { name: 'Experiments', exact: true }).click()
   await expect(section.getByRole('article')).toHaveCount(0)
-  await expect(section.getByRole('status')).toHaveText('00 OF 07 PROJECTS')
+  await expect(section.getByRole('status')).toHaveText('00 OF 09 PROJECTS')
   await section.getByRole('button', { name: 'Reset filters' }).click()
   await expect(search).toHaveValue('')
-  await expect(section.getByRole('article')).toHaveCount(7)
+  await expect(section.getByRole('article')).toHaveCount(9)
   await section.getByRole('button', { name: 'Experiments', exact: true }).click()
   await expect(section.getByRole('article')).toHaveCount(2)
   await search.fill('javascript')
@@ -120,7 +120,7 @@ test('project search combines with categories and recovers from empty results', 
   await expect(section.getByRole('heading', { name: 'Amazon Clone' })).toBeVisible()
 })
 
-for (const title of ['Brain Tumour Classification', 'Space Shooter', 'Amazon Clone']) {
+for (const title of ['Air Quality Forecasting', 'Brain Tumour Classification', 'Space Shooter', 'Amazon Clone']) {
   test(`${title} details are accessible and restore focus on mobile`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 })
     await page.goto('/')

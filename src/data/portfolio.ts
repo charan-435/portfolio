@@ -1,11 +1,12 @@
 export const profile = {
   name: 'Charan',
+  fullName: 'Charan Sree Teja M',
   github: 'https://github.com/charan-435',
   linkedin: 'https://www.linkedin.com/in/charan435',
   email: 'charanm435@gmail.com',
 }
 
-export type ProjectId = 'automl' | 'gradeops' | 'phishguard' | 'cinematic' | 'moaoa' | 'shooter' | 'amazon'
+export type ProjectId = 'meeting' | 'airquality' | 'automl' | 'gradeops' | 'phishguard' | 'cinematic' | 'moaoa' | 'shooter' | 'amazon'
 export type Category = 'All work' | 'AI & Machine Learning' | 'Full-Stack' | 'Experiments'
 export interface Project {
   id: ProjectId
@@ -18,42 +19,25 @@ export interface Project {
   demo?: string
   preview?: boolean
   details?: string[]
+  focus?: string
   note?: string
 }
 
 export const projects: Project[] = [
   {
-    id: 'automl', title: 'AutoML', category: 'AI & Machine Learning',
-    label: 'FROM RAW DATA TO REAL INSIGHT',
-    description: 'An end-to-end machine learning workspace that turns datasets into trained models, with automated preprocessing, visual exploration, and real-time predictions.',
-    technologies: ['React', 'FastAPI', 'scikit-learn'],
-    github: `${profile.github}/Auto-ML`, demo: 'https://automl-one.vercel.app',
-    note: 'Collaborative project / fork',
-  },
-  {
-    id: 'gradeops', title: 'GradeOps', category: 'AI & Machine Learning',
-    label: 'INTELLIGENT GRADING. HUMAN JUDGMENT.',
-    description: 'An AI-assisted grading workflow that connects PDF parsing, rubric matching, and multi-agent evaluation, keeping educators in control with human-in-the-loop review.',
-    technologies: ['LangGraph', 'FastAPI', 'Supabase'],
-    github: `${profile.github}/gradeOps`, preview: true, note: 'Collaborative project / fork',
-  },
-  {
-    id: 'phishguard', title: 'PhishGuard', category: 'AI & Machine Learning',
-    label: 'A SAFER CLICK STARTS HERE',
-    description: 'A phishing detection system combining machine learning, URL analysis, and threat intelligence. A browser extension and analyst dashboard bring the signals together.',
-    technologies: ['Python', 'XGBoost', 'React'],
-    github: `${profile.github}/URL-Phishing-Detection`, preview: true,
-  },
-  {
-    id: 'cinematic', title: 'Cinematic Lens', category: 'Full-Stack',
-    label: 'THE STORIES BEHIND THE SCREEN',
-    description: 'A movie analytics platform for exploring box-office trends, building custom insights, and discovering the relationship between critical acclaim and commercial success.',
-    technologies: ['PHP', 'MySQL', 'Chart.js'],
-    github: `${profile.github}/Cinematic-Lens`, preview: true,
+    id: 'meeting', title: 'AI Meeting Assistant', category: 'AI & Machine Learning',
+    label: 'SPEECH / GROUNDED LLM PIPELINES',
+    focus: 'Speaker diarization · transcript refinement · structured outputs',
+    description: 'Turns meeting audio into transcripts, minutes, decisions, and action items. A staged LLM pipeline keeps raw and refined transcripts available for review and marks missing owners or deadlines as unspecified.',
+    technologies: ['Python', 'Deepgram', 'Groq', 'Streamlit'],
+    github: 'https://github.com/Adith-Sree/AI-Meeting-Assistant',
+    demo: 'https://ai-meeting-assistant-hzp6gbfpbug6t6pxi2caep.streamlit.app/',
+    note: 'Inter-IIT ML Bootcamp / Team Paradise / with Adith-Sree',
   },
   {
     id: 'moaoa', title: 'Brain Tumour Classification', category: 'AI & Machine Learning',
-    label: 'EXPLORING MEDICAL IMAGE CLASSIFICATION',
+    label: 'COMPUTER VISION / RESEARCH IMPLEMENTATION',
+    focus: 'Image preprocessing · feature selection · classification',
     description: 'A research implementation exploring brain MRI classification through image preprocessing, Archimedes optimization, fused deep-learning features, and an LSTM classifier.',
     technologies: ['Python', 'PyTorch', 'OpenCV'],
     github: `${profile.github}/MOAOA-Brain-Tumour-Classification`,
@@ -64,6 +48,53 @@ export const projects: Project[] = [
       'Combines MobileNet-V2 and EfficientNet-B0 features, applies entropy-based feature selection, and uses an LSTM classifier with Archimedes-based hyperparameter optimization.',
       'Uses a Kaggle brain MRI dataset with tumour and normal classes. This is an experimental research implementation, not a clinically validated diagnostic tool; no medical predictions run in this portfolio.',
     ],
+  },
+  {
+    id: 'airquality', title: 'Air Quality Forecasting', category: 'AI & Machine Learning',
+    label: 'TIME SERIES / WAVECATBOOST',
+    focus: 'Wavelet decomposition · temporal evaluation · prediction intervals',
+    description: 'An applied time-series study combining wavelet components with CatBoost forecasts. Compares pollutant forecasting methods on CPCB and Shillong data, with experiments on data cleaning, weather inputs, and uncertainty.',
+    technologies: ['R', 'CatBoost', 'Wavelets'],
+    github: `${profile.github}/Forecasting-Air-Quality-Data`,
+    note: 'Applied Time Series Analysis / group project',
+    details: [
+      'Based on Borah et al., A Novel Hybrid Approach for Efficiently Forecasting Air Quality Data. WaveCatBoost models wavelet components separately and combines their forecasts.',
+      'The cleaned CPCB experiment uses chronological training, validation, and test splits, with 24 input lags and a 24-hour forecast horizon.',
+      'Compares forecasts using MAE, RMSE, and MASE. Separate studies explore weather inputs, multivariate models, and prediction-interval coverage.',
+      'Includes saved results, reproducible R pipelines, a project report, and an app for exploring the method. Historical recursive results and rolling one-step evaluations use different protocols.',
+    ],
+  },
+  {
+    id: 'phishguard', title: 'PhishGuard', category: 'AI & Machine Learning',
+    label: 'APPLIED ML / SECURITY',
+    focus: 'URL features · threat intelligence · analyst workflows',
+    description: 'A phishing-analysis system combining XGBoost URL classification, threat-intelligence lookups, and DNS / WHOIS checks, with a FastAPI backend, React analyst dashboard, and Chrome extension.',
+    technologies: ['Python', 'XGBoost', 'FastAPI', 'React'],
+    github: `${profile.github}/URL-Phishing-Detection`, preview: true,
+  },
+  {
+    id: 'gradeops', title: 'GradeOps', category: 'AI & Machine Learning',
+    label: 'LLM WORKFLOWS / HUMAN-IN-THE-LOOP',
+    focus: 'Workflow orchestration · rubric matching · human review',
+    description: 'An AI-assisted grading workflow that connects PDF parsing, rubric matching, and multi-agent evaluation, keeping educators in control with human-in-the-loop review.',
+    technologies: ['LangGraph', 'FastAPI', 'Supabase'],
+    github: `${profile.github}/gradeOps`, preview: true, note: 'Collaborative project / fork',
+  },
+  {
+    id: 'automl', title: 'AutoML', category: 'AI & Machine Learning',
+    label: 'AUTOMATED MACHINE LEARNING',
+    focus: 'Preprocessing · model comparison · inference',
+    description: 'An end-to-end machine learning workspace that turns datasets into trained models, with automated preprocessing, visual exploration, and real-time predictions.',
+    technologies: ['React', 'FastAPI', 'scikit-learn'],
+    github: `${profile.github}/Auto-ML`, demo: 'https://automl-one.vercel.app',
+    note: 'Collaborative project / fork',
+  },
+  {
+    id: 'cinematic', title: 'Cinematic Lens', category: 'Full-Stack',
+    label: 'THE STORIES BEHIND THE SCREEN',
+    description: 'A movie analytics platform for exploring box-office trends, building custom insights, and discovering the relationship between critical acclaim and commercial success.',
+    technologies: ['PHP', 'MySQL', 'Chart.js'],
+    github: `${profile.github}/Cinematic-Lens`, preview: true,
   },
   {
     id: 'shooter', title: 'Space Shooter', category: 'Experiments',
@@ -95,13 +126,13 @@ export const projects: Project[] = [
 ]
 
 export const skills = [
-  { number: '01', title: 'Interfaces that feel right.', label: 'FRONTEND', description: 'Responsive, accessible experiences with a careful eye for the details.', items: ['React', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML & CSS'] },
+  { number: '03', title: 'Intelligence with purpose.', label: 'AI & MACHINE LEARNING', description: 'From time-series research to speech and language-model workflows.', items: ['PyTorch', 'scikit-learn', 'LangGraph', 'R / CatBoost', 'Deepgram / Groq', 'Pandas / NumPy'] },
   { number: '02', title: 'Solid beneath the surface.', label: 'BACKEND & INFRASTRUCTURE', description: 'Clear APIs, thoughtfully modeled data, and systems built to grow.', items: ['Python', 'FastAPI', 'PostgreSQL', 'Supabase', 'Docker', 'Git'] },
-  { number: '03', title: 'Intelligence with purpose.', label: 'AI & MACHINE LEARNING', description: 'From experimentation to useful, human-centered applications.', items: ['PyTorch', 'scikit-learn', 'LangGraph', 'Pandas', 'NumPy', 'LLM pipelines'] },
+  { number: '01', title: 'Interfaces that feel right.', label: 'FRONTEND', description: 'Responsive, accessible experiences with a careful eye for the details.', items: ['React', 'TypeScript', 'JavaScript', 'Streamlit', 'Tailwind CSS', 'HTML & CSS'] },
 ]
 
 export const timeline = [
-  { period: 'NOW', title: 'Building human-centered AI', role: 'Independent & collaborative projects', description: 'Exploring agentic workflows with GradeOps, connecting language models with structured evaluation and meaningful human oversight.' },
-  { period: '2026', title: 'From models to working products', role: 'Applied machine learning & full-stack development', description: 'Working across automated ML, phishing detection, and movie analytics. Bringing experiments out of notebooks and into usable interfaces.' },
+  { period: 'COLLABORATION', title: 'From conversations to action items', role: 'Inter-IIT ML Bootcamp / Team Paradise', description: 'Built an AI Meeting Assistant with Adith-Sree, connecting speech recognition, transcript refinement, and structured meeting records through a Streamlit interface.' },
+  { period: 'APPLIED RESEARCH', title: 'Learning from signals over time', role: 'Applied Time Series Analysis / group project', description: 'Studying air-quality forecasting with wavelet decomposition and CatBoost, with attention to data quality, temporal evaluation, and prediction intervals.' },
   { period: 'FOUNDATION', title: 'Learning by asking better questions', role: 'BTech / IIT Guwahati', description: 'Building a foundation in engineering while exploring metaheuristic optimization and medical image classification through research projects.' },
 ]

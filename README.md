@@ -1,6 +1,6 @@
 # Charan / Developer Portfolio
 
-A responsive, editorial-style personal portfolio with frosted-glass surfaces, a pointer-responsive hero, and seven searchable projects. Built with React, TypeScript, Tailwind CSS 4, and Vite. Fonts are self-hosted; the production site makes no third-party asset requests.
+A responsive, editorial-style personal portfolio with frosted-glass surfaces, a pointer-responsive hero, and nine searchable projects. Built with React, TypeScript, Tailwind CSS 4, and Vite. Fonts are self-hosted; the production site makes no third-party asset requests.
 
 ## Development
 
@@ -49,3 +49,5 @@ The project count is derived from the data, and search matches titles, descripti
 Project illustrations are custom interface concepts, not screenshots or performance claims. Contact uses the verified public email and LinkedIn URLs; email opens the visitor's mail application, and the copy button uses the Clipboard API with a clear failure message.
 
 Before public deployment, confirm contact/identity details and add absolute social sharing image/URL metadata for the final domain. Hosting-specific security headers and analytics are deliberately not assumed.
+
+The GitHub refresh adds AI Meeting Assistant (Team Paradise, with Adith-Sree) and Air Quality Forecasting (Applied Time Series Analysis group project), and updates PhishGuard to reflect its backend, dashboard, and extension. Descriptions were checked against public repository READMEs. The meeting assistant demo uses the deployment URL listed in its repository.
