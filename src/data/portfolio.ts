@@ -28,11 +28,26 @@ export const projects: Project[] = [
     id: 'meeting', title: 'AI Meeting Assistant', category: 'AI & Machine Learning',
     label: 'SPEECH / GROUNDED LLM PIPELINES',
     focus: 'Speaker diarization · transcript refinement · structured outputs',
-    description: 'Turns meeting audio into transcripts, minutes, decisions, and action items. A staged LLM pipeline keeps raw and refined transcripts available for review and marks missing owners or deadlines as unspecified.',
+    description: 'Turns recordings into speaker-labelled transcripts, decisions, and action items. Reviewers can compare the original transcript with the edited version and see where an owner or deadline is missing.',
     technologies: ['Python', 'Deepgram', 'Groq', 'Streamlit'],
     github: 'https://github.com/Adith-Sree/AI-Meeting-Assistant',
     demo: 'https://ai-meeting-assistant-hzp6gbfpbug6t6pxi2caep.streamlit.app/',
     note: 'Inter-IIT ML Bootcamp / Team Paradise / with Adith-Sree',
+  },
+  {
+    id: 'airquality', title: 'Air Quality Forecasting', category: 'AI & Machine Learning',
+    label: 'TIME SERIES / WAVECATBOOST',
+    focus: 'Wavelet decomposition · temporal evaluation · prediction intervals',
+    description: 'Forecasts pollutant levels up to 24 hours ahead using wavelets and CatBoost. The study compares models on CPCB and Shillong data and explores how weather inputs affect the results.',
+    technologies: ['R', 'CatBoost', 'Wavelets'],
+    github: `${profile.github}/Forecasting-Air-Quality-Data`,
+    note: 'Applied Time Series Analysis / group project',
+    details: [
+      'Based on Borah et al., A Novel Hybrid Approach for Efficiently Forecasting Air Quality Data. WaveCatBoost models wavelet components separately and combines their forecasts.',
+      'The cleaned CPCB experiment uses chronological training, validation, and test splits, with 24 input lags and a 24-hour forecast horizon.',
+      'Compares forecasts using MAE, RMSE, and MASE. Separate studies explore weather inputs, multivariate models, and prediction-interval coverage.',
+      'Includes saved results, reproducible R pipelines, a project report, and an app for exploring the method. Historical recursive results and rolling one-step evaluations use different protocols.',
+    ],
   },
   {
     id: 'echo', title: 'EchoLab', category: 'Experiments',
@@ -70,21 +85,6 @@ export const projects: Project[] = [
       'The documented pipeline includes contrast enhancement, skull stripping, augmentation, and Archimedes optimization with Shannon-entropy thresholding for segmentation.',
       'Combines MobileNet-V2 and EfficientNet-B0 features, applies entropy-based feature selection, and uses an LSTM classifier with Archimedes-based hyperparameter optimization.',
       'Uses a Kaggle brain MRI dataset with tumour and normal classes. This is an experimental research implementation, not a clinically validated diagnostic tool; no medical predictions run in this portfolio.',
-    ],
-  },
-  {
-    id: 'airquality', title: 'Air Quality Forecasting', category: 'AI & Machine Learning',
-    label: 'TIME SERIES / WAVECATBOOST',
-    focus: 'Wavelet decomposition · temporal evaluation · prediction intervals',
-    description: 'An applied time-series study combining wavelet components with CatBoost forecasts. Compares pollutant forecasting methods on CPCB and Shillong data, with experiments on data cleaning, weather inputs, and uncertainty.',
-    technologies: ['R', 'CatBoost', 'Wavelets'],
-    github: `${profile.github}/Forecasting-Air-Quality-Data`,
-    note: 'Applied Time Series Analysis / group project',
-    details: [
-      'Based on Borah et al., A Novel Hybrid Approach for Efficiently Forecasting Air Quality Data. WaveCatBoost models wavelet components separately and combines their forecasts.',
-      'The cleaned CPCB experiment uses chronological training, validation, and test splits, with 24 input lags and a 24-hour forecast horizon.',
-      'Compares forecasts using MAE, RMSE, and MASE. Separate studies explore weather inputs, multivariate models, and prediction-interval coverage.',
-      'Includes saved results, reproducible R pipelines, a project report, and an app for exploring the method. Historical recursive results and rolling one-step evaluations use different protocols.',
     ],
   },
   {
@@ -162,10 +162,12 @@ export const projects: Project[] = [
   },
 ]
 
+export const featuredProjects = projects.filter(({ id }) => ['meeting', 'airquality', 'echo', 'moaoa'].includes(id))
+
 export const skills = [
-  { number: '03', title: 'Intelligence with purpose.', label: 'AI & MACHINE LEARNING', description: 'From time-series research to speech and language-model workflows.', items: ['PyTorch', 'scikit-learn', 'LangGraph', 'R / CatBoost', 'Deepgram / Groq', 'Pandas / NumPy'] },
-  { number: '02', title: 'Solid beneath the surface.', label: 'BACKEND & INFRASTRUCTURE', description: 'Clear APIs, thoughtfully modeled data, and systems built to grow.', items: ['Python', 'FastAPI', 'PostgreSQL', 'Supabase', 'Docker', 'Git'] },
-  { number: '01', title: 'Interfaces that feel right.', label: 'FRONTEND', description: 'Responsive, accessible experiences with a careful eye for the details.', items: ['React', 'TypeScript', 'JavaScript', 'Streamlit', 'Tailwind CSS', 'HTML & CSS'] },
+  { number: '03', title: 'Models & experiments', label: 'AI & MACHINE LEARNING', description: 'From time-series research to speech and language-model workflows.', items: ['PyTorch', 'scikit-learn', 'LangGraph', 'R / CatBoost', 'Deepgram / Groq', 'Pandas / NumPy'] },
+  { number: '02', title: 'APIs & data systems', label: 'BACKEND & INFRASTRUCTURE', description: 'Building inference endpoints and storing application data.', items: ['Python', 'FastAPI', 'PostgreSQL', 'Supabase', 'Docker', 'Git'] },
+  { number: '01', title: 'Web applications', label: 'FRONTEND', description: 'Interactive dashboards, audio experiments and model demos.', items: ['React', 'TypeScript', 'JavaScript', 'Streamlit', 'Tailwind CSS', 'HTML & CSS'] },
 ]
 
 export const timeline = [

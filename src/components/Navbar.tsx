@@ -4,9 +4,17 @@ import { profile } from '../data/portfolio'
 
 const links = [['about', 'About'], ['projects', 'Work'], ['skills', 'Skills'], ['experience', 'Journey'], ['contact', 'Contact']] as const
 
-export function Navbar({ active }: { active: string }) {
+type Theme = 'light' | 'dark'
+type NavbarProps = { active: string; theme: Theme; setTheme: (theme: Theme) => void }
+
+export function Navbar({ active, theme, setTheme }: NavbarProps) {
+  const [atTop, setAtTop] = useState(window.scrollY < 20)
+  useEffect(() => {
+    const update = () => setAtTop(window.scrollY < 20)
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
   const [open, setOpen] = useState(false)
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
   const toggleRef = useRef<HTMLButtonElement>(null)
   const headerRef = useRef<HTMLElement>(null)
 
@@ -36,7 +44,7 @@ export function Navbar({ active }: { active: string }) {
     }
   }, [open])
 
-  return <header className={`site-header ${active === 'home' ? 'at-home' : ''}`} ref={headerRef} onBlur={event => {
+  return <header className={`site-header ${atTop ? 'at-home' : ''}`} ref={headerRef} onBlur={event => {
     if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
   }}>
     <div className="container nav-inner">

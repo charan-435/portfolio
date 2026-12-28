@@ -272,3 +272,69 @@ test('mobile dialog contains focus and does not close on inner padding', async (
   await page.keyboard.press('Escape')
   await expect(dialog).toHaveCount(0)
 })
+
+test('the field station rotates by button, keyboard and drag', async ({page}) => {
+  await page.setViewportSize({width: 1200, height: 780})
+  await page.goto('/')
+  const canvas = page.locator('canvas.station')
+  const right = page.getByRole('button', {name: 'Rotate island right'})
+  await expect(right).toBeVisible({timeout: 15000})
+  const frame = () => canvas.screenshot()
+  const front = await frame()
+  await right.click()
+  const side = await frame()
+  expect(side.equals(front)).toBe(false)
+  await canvas.focus()
+  const focused = await frame()
+  await page.keyboard.press('ArrowLeft')
+  const turned = await frame()
+  expect(turned.equals(focused)).toBe(false)
+  const box = (await canvas.boundingBox())!
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(box.x + box.width * .85, box.y + box.height / 2, {steps: 4})
+  await page.mouse.up()
+  await canvas.focus()
+  expect((await frame()).equals(turned)).toBe(false)
+})
+
+test('illustrated field station works without WebGL', async ({page}) => {
+  await page.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext
+    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
+      value(this: HTMLCanvasElement, kind: string, options: unknown) {
+        return kind === 'webgl2' ? null : Reflect.apply(getContext, this, [kind, options])
+      }
+    })
+  })
+  await page.goto('/')
+  await expect(page.getByRole('button', {name:'Rotate island right'})).toHaveCount(0)
+  await expect(page.locator('.landscape')).toHaveCSS('background-image', /station-day.webp/)
+  await page.getByRole('button', {name:'Switch to dark mode'}).click()
+  await expect(page.locator('.landscape')).toHaveCSS('background-image', /station-night.webp/)
+})
+
+test('the station links to the two featured projects even from a filtered list', async ({page}) => {
+  await page.setViewportSize({width:375, height:812})
+  await page.goto('/')
+  await page.getByRole('searchbox').fill('javascript')
+  await page.getByRole('link', {name:'Explore AI Meeting Assistant'}).click({timeout:15000})
+  await expect(page.locator('#project-meeting')).toBeFocused()
+  await expect(page.getByRole('searchbox')).toHaveValue('')
+  await page.getByRole('link', {name:'Explore Air Quality Forecasting'}).click()
+  await expect(page.locator('#project-airquality')).toBeFocused()
+  await expect(page.locator('#project-airquality')).toBeInViewport()
+})
+
+test('the forecast monitor links to the project and can be revisited', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900})
+  await page.goto('/')
+  await expect(page.locator('.hero-art')).toHaveClass(/is-live/, {timeout:15000})
+  const canvas = page.locator('canvas.station')
+  const box = (await canvas.boundingBox())!
+  await canvas.click({position:{x:box.width * .533,y:box.height * .414}})
+  await expect(page.locator('#project-airquality')).toBeFocused()
+  await page.getByRole('searchbox').fill('javascript')
+  await page.getByRole('link', {name:'Explore Air Quality Forecasting'}).click()
+  await expect(page.locator('#project-airquality')).toBeFocused()
+})
