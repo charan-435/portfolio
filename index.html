@@ -16,6 +16,11 @@
         const dark = saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       } catch {}
+      const landscape = document.createElement('link');
+      landscape.rel = 'preload';
+      landscape.as = 'image';
+      landscape.href = document.documentElement.dataset.theme === 'dark' ? '/summit-night.webp' : '/summit.webp';
+      document.head.append(landscape);
     </script>
   </head>
   <body>

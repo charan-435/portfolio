@@ -1,6 +1,6 @@
 # Charan / Developer Portfolio
 
-A responsive, editorial-style personal portfolio with frosted-glass surfaces, a pointer-responsive hero, and nine searchable projects. Built with React, TypeScript, Tailwind CSS 4, and Vite. Fonts are self-hosted; the production site makes no third-party asset requests.
+A responsive, editorial-style personal portfolio with frosted-glass surfaces, day and night mountain illustrations, and twelve searchable projects including four featured builds. Built with React, TypeScript, Tailwind CSS 4, and Vite. Fonts are self-hosted; the production site makes no third-party asset requests.
 
 ## Development
 
@@ -36,6 +36,7 @@ The browser suite builds and serves the production app. It checks responsive lay
 - `src/components/`: reusable navigation, icons, artwork, project cards/previews, and contact.
 - `src/hooks/usePageEffects.ts`: active section tracking and scroll reveals.
 - `src/styles.css`: design tokens, custom artwork, components, responsive rules, and motion preferences.
+- `src/summit.css` defines the illustrated homepage, navigation, and project highlights. The two WebP landscapes live in `public/`.
 - `src/liquid-glass.css`: translucent materials, pearlescent lighting, reflective edges, and reduced-transparency fallbacks.
 - `src/dark-projects.css`: native dark palettes for project illustrations, without dimming or inverting the artwork.
 - `tests/portfolio.spec.ts`: browser regression tests.

@@ -3,6 +3,33 @@ import { Icon } from './Icon'
 
 export function ProjectVisual({ id }: { id: ProjectId }) {
   return <div className={`project-visual visual-${id}`} aria-hidden="true">
+    {id === 'echo' && <svg className="project-cover-art" viewBox="0 0 520 290" width="100%" height="100%">
+      <rect width="520" height="290" fill="#f6d1b3" />
+      <g stroke="#b33b1d" fill="none">
+        {Array.from({length: 32}, (_, i) => <ellipse key={i} cx={365 + i*3} cy="145" rx={14+i*4} ry={20+i*6} transform={`rotate(${i*1.6} 365 145)`} />)}
+      </g>
+      <text x="34" y="45" fill="#90371d" fontSize="11" letterSpacing="2">ROOM ACOUSTICS</text>
+      <text x="30" y="162" fontSize="55" fontWeight="650" letterSpacing="-3">EchoLab</text>
+      <text x="34" y="250" fontSize="12">180 impulse responses</text>
+    </svg>}
+    {(id === 'phones' || id === 'fraud') && <svg className="project-cover-art" viewBox="0 0 520 290" width="100%" height="100%">
+      <rect width="520" height="290" fill={id === 'phones' ? '#222324' : '#39243e'} />
+      <text x="30" y="41" fill="#f0dcc2" fontSize="11" letterSpacing="2">{id === 'phones' ? 'APPLICATION REVIEW' : 'DBSCAN / CATBOOST'}</text>
+      <text x="28" y="146" fill="white" fontSize="32" fontFamily="Georgia, serif">{id === 'phones' ? 'Linked records' : 'Fraud detection'}</text>
+      <text x="30" y="174" fill="#dedacf" fontSize="13">{id === 'phones' ? 'Synthetic loan applications' : 'Comparing model performance'}</text>
+      {[ [338,86], [425,176], [300,215] ].map(([x,y], group) => <g key={x} transform={`translate(${x} ${y})`} fill={['#ffa073','#b8ccbe','#e3d8f9'][group]}>
+        {id === 'phones' && <path d={`M0 0L${356-x} ${153-y}`} stroke="white" opacity=".5" />}
+        {Array.from({length: id === 'phones' ? 8 : 80}, (_, i) => {
+          const radius = id === 'phones' ? 43 : Math.sqrt(i)*6
+          const angle = i * (id === 'phones' ? Math.PI/4 : 2.4)
+          return <g key={i} transform={`rotate(${angle*180/Math.PI})`}>
+            {id === 'phones' && <path d="M0 0H43" stroke="currentColor" style={{color:'#999'}} />}
+            <circle cx={radius} r={id === 'phones' ? 4 : 2} />
+          </g>
+        })}
+        <circle r="9" />
+      </g>)}
+    </svg>}
     {(id === 'meeting' || id === 'airquality') && <svg className="project-cover-art" viewBox="0 0 520 290" width="100%" height="100%" focusable="false">
       <rect width="520" height="290" fill={id === 'meeting' ? '#242d3c' : '#193d3b'} />
       <text x="30" y="36" fill="#c5dacb" fontSize="10" fontFamily="monospace" letterSpacing="2">{id === 'meeting' ? 'TEAM PARADISE / SPEECH + LLM' : 'WAVECATBOOST / TIME SERIES'}</text>

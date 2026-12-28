@@ -6,7 +6,7 @@ export const profile = {
   email: 'charanm435@gmail.com',
 }
 
-export type ProjectId = 'meeting' | 'airquality' | 'automl' | 'gradeops' | 'phishguard' | 'cinematic' | 'moaoa' | 'shooter' | 'amazon'
+export type ProjectId = 'echo' | 'phones' | 'fraud' | 'meeting' | 'airquality' | 'automl' | 'gradeops' | 'phishguard' | 'cinematic' | 'moaoa' | 'shooter' | 'amazon'
 export type Category = 'All work' | 'AI & Machine Learning' | 'Full-Stack' | 'Experiments'
 export interface Project {
   id: ProjectId
@@ -33,6 +33,29 @@ export const projects: Project[] = [
     github: 'https://github.com/Adith-Sree/AI-Meeting-Assistant',
     demo: 'https://ai-meeting-assistant-hzp6gbfpbug6t6pxi2caep.streamlit.app/',
     note: 'Inter-IIT ML Bootcamp / Team Paradise / with Adith-Sree',
+  },
+  {
+    id: 'echo', title: 'EchoLab', category: 'Experiments',
+    label: 'SIGNAL PROCESSING / INTERACTIVE AUDIO',
+    description: 'Would you hear a lecture more clearly by moving seats or treating the room? EchoLab lets you listen to simulated classrooms and compare the same speech across 180 impulse responses.',
+    technologies: ['JavaScript', 'Python', 'Audio simulation'],
+    github: `${profile.github}/EchoLab`,
+    demo: 'https://charan-435.github.io/EchoLab/',
+    note: 'DA3021 / classroom acoustics project',
+  },
+  {
+    id: 'phones', title: 'One Person, Many Phones', category: 'AI & Machine Learning',
+    label: 'FRAUD DETECTION / LINK ANALYSIS',
+    description: 'An offline prototype that scores synthetic loan applications in arrival order and groups connected applications for human review. The detector runs with the Python standard library.',
+    technologies: ['Python', 'HTML', 'Link analysis'],
+    github: `${profile.github}/One-Person-Many-Phones`,
+    note: 'True Balance challenge / synthetic data only',
+    details: [
+      'The challenge asks how to identify related loan applications when the phone number changes.',
+      'The command-line tool processes synthetic application records in time order and writes a score for each application.',
+      'An HTML analyst view groups connected applications so a reviewer can inspect the links between them.',
+      'The repository includes sample cases, automated tests and an evaluation script. Scores are for prototype review only.',
+    ],
   },
   {
     id: 'moaoa', title: 'Brain Tumour Classification', category: 'AI & Machine Learning',
@@ -62,6 +85,20 @@ export const projects: Project[] = [
       'The cleaned CPCB experiment uses chronological training, validation, and test splits, with 24 input lags and a 24-hour forecast horizon.',
       'Compares forecasts using MAE, RMSE, and MASE. Separate studies explore weather inputs, multivariate models, and prediction-interval coverage.',
       'Includes saved results, reproducible R pipelines, a project report, and an app for exploring the method. Historical recursive results and rolling one-step evaluations use different protocols.',
+    ],
+  },
+  {
+    id: 'fraud', title: 'Credit Card Fraud Detection', category: 'AI & Machine Learning',
+    label: 'MODEL EVALUATION / DBSCAN',
+    description: 'Do density clusters improve fraud detection? On a sampled dataset with 1% fraud, CatBoost using the original features scored 0.926 F1, ahead of the DBSCAN ensemble at 0.915.',
+    technologies: ['Python', 'scikit-learn', 'CatBoost', 'DBSCAN'],
+    github: `${profile.github}/Credit-card-fraud-detection-using-DBSCAN`,
+    note: 'With Deshmane Lalit Santosh / single stratified split',
+    details: [
+      'The study samples a balanced credit-card dataset to create a test setting with 1% fraud prevalence.',
+      'It compares numeric cluster identifiers and a binary noise flag against the original transaction features.',
+      'CatBoost missed 10 fraud cases on this split. The ensemble with numeric DBSCAN identifiers missed 14.',
+      'The experiment uses one stratified split and a fixed decision threshold. Results may vary across samples and deployment settings.',
     ],
   },
   {

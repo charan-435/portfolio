@@ -8,7 +8,7 @@ export function usePageEffects() {
     let frame = 0
     const illuminate = (event: PointerEvent) => {
       if (!motion.matches || event.pointerType !== 'mouse' || !(event.target instanceof Element)) return
-      const panel = event.target.closest<HTMLElement>('.site-header, .hero-highlights, .skill-card, .project-card, .contact-section > .container')
+      const panel = event.target.closest<HTMLElement>('.site-header, .skill-card, .project-card, .contact-section > .container')
       cancelAnimationFrame(frame)
       if (!panel) return
       frame = requestAnimationFrame(() => {

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Icon } from './Icon'
 import { profile } from '../data/portfolio'
 
-const links = [['about', 'About'], ['skills', 'Expertise'], ['projects', 'Work'], ['experience', 'Journey'], ['contact', 'Contact']] as const
+const links = [['about', 'About'], ['projects', 'Work'], ['skills', 'Skills'], ['experience', 'Journey'], ['contact', 'Contact']] as const
 
 export function Navbar({ active }: { active: string }) {
   const [open, setOpen] = useState(false)
@@ -36,11 +36,11 @@ export function Navbar({ active }: { active: string }) {
     }
   }, [open])
 
-  return <header className="site-header" ref={headerRef} onBlur={event => {
+  return <header className={`site-header ${active === 'home' ? 'at-home' : ''}`} ref={headerRef} onBlur={event => {
     if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
   }}>
     <div className="container nav-inner">
-      <a href="#home" className="wordmark" aria-label={`${profile.name}, back to home`} onClick={() => setOpen(false)}>{profile.name.toLowerCase()}<span>.</span></a>
+      <a href="#home" className="wordmark" aria-label={`${profile.name}, back to home`} onClick={() => setOpen(false)}><img src="/favicon.svg" width="42" height="42" alt="" />{profile.name}<span>.</span></a>
       <nav id="primary-navigation" aria-label="Main navigation" className={`nav-links ${open ? 'is-open' : ''}`}>
         {links.map(([id, label]) => <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined} onClick={() => {
           setOpen(false)
